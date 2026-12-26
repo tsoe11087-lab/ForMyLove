@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Search Our Memories ❤️</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: sans-serif;
+            background: linear-gradient(135deg,#ffe1eb,#f5e5ff);
+            color: #573344;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 20px #d88aa522;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e64f7b;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #f3c5d5;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #e64f7b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .date {
+            color: #bd6689;
+        }
+
+        .description {
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #d64d78;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🔍 Memory Search ❤️</h1>
+    <p style="text-align:center">
+        ကိုကို ❤️ မီးချေ
+    </p>
+
+    <div class="card">
+        <form method="POST">
+            <input
+                type="search"
+                name="keyword"
+                placeholder="အမှတ်တရ ရှာရန်..."
+                value="{{ keyword }}"
+                required>
+
+            <button type="submit">
+                🔍 Search
+            </button>
+        </form>
+    </div>
+
+    {% if keyword %}
+
+        <h3>ရှာဖွေမှု - {{ keyword }}</h3>
+
+        {% if results %}
+
+            {% for memory in results %}
+            <div class="card">
+
+                <h3>❤️ {{ memory[1] }}</h3>
+
+                <p class="date">
+                    📅 {{ memory[2] }}
+                </p>
+
+                <p class="description">
+                    {{ memory[3] or "" }}
+                </p>
+
+            </div>
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card">
+                ရှာဖွေထားသော အမှတ်တရ မတွေ့ပါ။ 💗
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+    <p style="text-align:center">
+        <a href="/home">🏠 Home ပြန်သွားရန်</a>
+    </p>
+
+</div>
+</body>
+</html>

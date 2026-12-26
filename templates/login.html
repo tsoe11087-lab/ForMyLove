@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-card">
+    <div class="heart">❤️</div>
+
+    <h1>For My Love</h1>
+    <p class="subtitle">Our Little Memory World</p>
+
+    <form method="POST">
+        <input type="password"
+               name="pin"
+               placeholder="Enter Your PIN"
+               inputmode="numeric"
+               maxlength="8"
+               required>
+
+        <button type="submit">Unlock Our Love</button>
+    </form>
+
+    <p class="error">{{ error }}</p>
+    <p class="footer">Made with Love ♡</p>
+</div>
+
+</body>
+</html>

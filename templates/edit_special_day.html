@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Special Day ❤️</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .edit-container {
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 22px;
+            background: #fff0f5;
+            border-radius: 20px;
+        }
+        .edit-container input,
+        .edit-container select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #e8a4b8;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        .edit-container button {
+            width: 100%;
+            padding: 13px;
+            background: #e75480;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="edit-container">
+    <h2>❤️ အရေးကြီးတဲ့နေ့ ပြင်ဆင်ရန်</h2>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>အမည်</label>
+        <input type="text" name="title"
+               value="{{ day[1] }}" required>
+
+        <label>နေ့ရက်</label>
+        <input type="date" name="event_date"
+               value="{{ day[2] }}" required>
+
+        <label>အမျိုးအစား</label>
+        <select name="event_type" required>
+            <option value="Birthday"
+                {% if day[3] == "Birthday" %}selected{% endif %}>
+                🎂 Birthday
+            </option>
+            <option value="Anniversary"
+                {% if day[3] == "Anniversary" %}selected{% endif %}>
+                💍 Anniversary
+            </option>
+        </select>
+
+        <button type="submit">သိမ်းဆည်းမယ် ❤️</button>
+    </form>
+
+    <p><a href="/special-days">← နောက်သို့</a></p>
+</div>
+
+</body>
+</html>

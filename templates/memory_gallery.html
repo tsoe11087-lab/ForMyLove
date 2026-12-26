@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Our Love Memories ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: sans-serif;
+            background: linear-gradient(135deg,#ffe1eb,#f5e5ff);
+            color: #573344;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .heart {
+            font-size: 55px;
+        }
+
+        h1 {
+            color: #e64f7b;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #a46a83;
+        }
+
+        .add-btn {
+            display: block;
+            text-align: center;
+            background: #e64f7b;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .memory {
+            background: white;
+            padding: 15px;
+            margin-bottom: 22px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px #d88aa522;
+            overflow: hidden;
+        }
+
+        .memory img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .memory h3 {
+            color: #e64f7b;
+            font-size: 20px;
+        }
+
+        .date {
+            color: #b76b8b;
+            font-size: 14px;
+        }
+
+        .description {
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #d65b86;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="heart">❤️</div>
+        <h1>ကိုကို ❤️ မီးချေ</h1>
+        <p class="subtitle">
+            Our Beautiful Memories
+        </p>
+    </div>
+
+    <a class="add-btn" href="/memories">
+        ➕ အမှတ်တရအသစ် ထည့်မယ်
+    </a>
+
+    {% if memories %}
+
+        {% for memory in memories %}
+
+        <div class="memory">
+
+            <h3>💕 {{ memory[1] }}</h3>
+
+            <p class="date">
+                📅 {{ memory[2] }}
+            </p>
+
+            {% if memory[4] %}
+                <img
+                    src="{{ url_for('static', filename=memory[4]) }}"
+                    alt="Our Memory">
+            {% else %}
+                <p>❤️ အမှတ်တရပုံ မထည့်ရသေးပါ။</p>
+            {% endif %}
+
+            <p class="description">
+                {{ memory[3] or "" }}
+            </p>
+
+            <p>Forever Together ❤️</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>💗</h2>
+            <p>အမှတ်တရ မရှိသေးပါ။</p>
+            <p>ပထမဆုံးအမှတ်တရလေး စတင်ထည့်လိုက်ပါ။</p>
+        </div>
+
+    {% endif %}
+
+    <div class="footer">
+        Made with Love ❤️
+        <br>
+        ကိုကို ❤️ မီးချေ
+    </div>
+
+    <p style="text-align:center">
+        <a href="/home">🏠 Home ပြန်သွားရန်</a>
+    </p>
+
+</div>
+
+</body>
+</html>

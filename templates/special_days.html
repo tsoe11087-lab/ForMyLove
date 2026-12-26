@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Days ❤️</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: sans-serif;
+            background: linear-gradient(135deg,#ffe1eb,#f5e5ff);
+            color: #573344;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px #d88aa522;
+        }
+
+        h1 {
+            color: #e64f7b;
+            text-align: center;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        input, select {
+            border: 1px solid #f3c5d5;
+            background: white;
+        }
+
+        button {
+            border: none;
+            background: #e64f7b;
+            color: white;
+            font-weight: bold;
+        }
+
+        .success { color: green; }
+        .error { color: red; }
+
+        .event {
+            border-bottom: 1px solid #f5dce6;
+            padding: 16px 0;
+        }
+
+        .countdown {
+            margin-top: 12px;
+            padding: 15px;
+            text-align: center;
+            border-radius: 15px;
+            background: linear-gradient(135deg,#ffe1eb,#f5e5ff);
+            color: #d64d78;
+            font-weight: bold;
+        }
+
+
+        .live-countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        .live-countdown > div {
+            background: #fff;
+            border-radius: 12px;
+            padding: 8px 2px;
+        }
+
+        .live-countdown .number {
+            display: block;
+            font-size: 23px;
+        }
+
+        .cd-message {
+            text-align: center;
+            margin-bottom: 0;
+        }
+\n        .countdown .number {
+            font-size: 32px;
+            display: block;
+            margin: 5px;
+        }
+
+        a {
+            color: #d64d78;
+            text-decoration: none;
+        }
+    
+        .event-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .event-actions form {
+            flex: 1;
+            margin: 0;
+        }
+
+        .event-actions a,
+        .event-actions button {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            background: #ffe0eb;
+            color: #c2185b;
+        }
+
+        .delete-btn {
+            background: #e75480;
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🎂 Special Days 💍</h1>
+    <p style="text-align:center">ကိုကို ❤️ မီးချေ</p>
+
+    <div class="card">
+        <h3>❤️ အရေးကြီးတဲ့နေ့ အသစ်ထည့်မယ်</h3>
+
+        <form method="POST">
+            <input type="text"
+                   name="title"
+                   placeholder="ဥပမာ - မီးချေရဲ့ မွေးနေ့"
+                   required>
+
+            <input type="date"
+                   name="event_date"
+                   required>
+
+            <select name="event_type" required>
+                <option value="">အမျိုးအစားရွေးပါ</option>
+                <option value="Birthday">🎂 Birthday</option>
+                <option value="Anniversary">💍 Anniversary</option>
+            </select>
+
+            <button type="submit">❤️ သိမ်းဆည်းမယ်</button>
+        </form>
+
+        <p class="success">{{ success }}</p>
+        <p class="error">{{ error }}</p>
+    </div>
+
+    <div class="card">
+        <h3>💕 ကျွန်တော်တို့ရဲ့ အမှတ်တရနေ့များ</h3>
+
+        {% if days %}
+            {% for day in days %}
+                <div class="event">
+                    <strong>
+                        {% if day.event_type == "Birthday" %}
+                            🎂
+                        {% else %}
+                            💍
+                        {% endif %}
+                        {{ day.title }}
+                    </strong>
+
+                    <p>📅 {{ day.event_date }}</p>
+                    <small>{{ day.event_type }}</small>
+
+                    <div class="countdown" data-target="{{ day.next_event }}T00:00:00">
+                        <div class="live-countdown">
+                            <div><span class="number cd-days">--</span><small>ရက်</small></div>
+                            <div><span class="number cd-hours">--</span><small>နာရီ</small></div>
+                            <div><span class="number cd-minutes">--</span><small>မိနစ်</small></div>
+                            <div><span class="number cd-seconds">--</span><small>စက္ကန့်</small></div>
+                        </div>
+                        <p class="cd-message">❤️ မီးချေရဲ့ အရေးကြီးတဲ့နေ့လေးအတွက် ❤️</p>
+                    </div>
+
+                    <div class="event-actions">
+                        <a href="/special-days/edit/{{ day.id }}"
+                           class="edit-btn">✏️ Edit</a>
+
+                        <form method="POST"
+                              action="/special-days/delete/{{ day.id }}"
+                              onsubmit="return confirm('ဒီနေ့ရက်ကို ဖျက်မှာ သေချာပါသလား?');">
+                            <button type="submit" class="delete-btn">
+                                🗑️ Delete
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>အရေးကြီးတဲ့နေ့ မရှိသေးပါ။ ❤️</p>
+        {% endif %}
+    </div>
+
+    <p style="text-align:center">
+        <a href="/home">🏠 Home ပြန်သွားရန်</a>
+    </p>
+
+</div>
+
+<script>
+function updateLiveCountdowns() {
+    document.querySelectorAll(".countdown[data-target]").forEach(box => {
+        const target = new Date(box.dataset.target).getTime();
+        const now = Date.now();
+        let remaining = Math.max(0, target - now);
+
+        const days = Math.floor(remaining / 86400000);
+        remaining %= 86400000;
+
+        const hours = Math.floor(remaining / 3600000);
+        remaining %= 3600000;
+
+        const minutes = Math.floor(remaining / 60000);
+        remaining %= 60000;
+
+        const seconds = Math.floor(remaining / 1000);
+
+        box.querySelector(".cd-days").textContent = days;
+        box.querySelector(".cd-hours").textContent = String(hours).padStart(2, "0");
+        box.querySelector(".cd-minutes").textContent = String(minutes).padStart(2, "0");
+        box.querySelector(".cd-seconds").textContent = String(seconds).padStart(2, "0");
+
+        if (target <= now) {
+            box.querySelector(".cd-message").textContent =
+                "❤️ ဒီနေ့ အရေးကြီးတဲ့နေ့လေးပါ ❤️";
+        }
+    });
+}
+
+updateLiveCountdowns();
+setInterval(updateLiveCountdowns, 1000);
+</script>
+\n</body>
+</html>
