@@ -1,19 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f5">
     <title>For My Love ❤️</title>
+
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
-            padding: 20px;
-            font-family: sans-serif;
-            background: linear-gradient(135deg,#ffe4ec,#f5e5ff);
+            padding: 20px 16px 100px;
+            font-family: Arial, sans-serif;
             color: #573344;
+            background: linear-gradient(145deg, #fff0f5, #f4eaff);
+            min-height: 100vh;
         }
 
         .container {
@@ -22,79 +26,192 @@
         }
 
         .header {
+            position: relative;
+            overflow: hidden;
             text-align: center;
-            padding: 30px 15px;
-            background: white;
-            border-radius: 25px;
-            box-shadow: 0 8px 25px #c76b8b22;
+            padding: 35px 20px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ffb6cb, #e8c4ff);
+            box-shadow: 0 12px 30px #d77ba633;
+            color: white;
         }
 
-        .heart { font-size: 55px; }
+        .header::before,
+        .header::after {
+            content: "♡";
+            position: absolute;
+            font-size: 100px;
+            color: #ffffff30;
+        }
+
+        .header::before {
+            top: -35px;
+            left: -10px;
+        }
+
+        .header::after {
+            bottom: -55px;
+            right: -10px;
+        }
+
+        .heart {
+            font-size: 65px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
 
         h1 {
-            color: #e64f7b;
-            margin: 10px 0;
+            margin: 12px 0;
+            font-size: 29px;
+            color: white;
         }
 
-        .subtitle { color: #a77b8c; }
+        .subtitle {
+            font-size: 14px;
+            opacity: .95;
+        }
+
+        .welcome {
+            margin-top: 22px;
+            padding: 18px;
+            background: #ffffffb8;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 18px #d77ba61a;
+        }
+
+        .welcome h3 {
+            margin: 0 0 8px;
+            color: #df5685;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: #987184;
+            font-size: 13px;
+        }
 
         .section-title {
-            margin: 28px 5px 15px;
+            margin: 28px 5px 16px;
             color: #bd4771;
+            font-size: 19px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 13px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
         }
 
         .item {
-            background: white;
-            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 155px;
             padding: 22px 12px;
             text-align: center;
             text-decoration: none;
             color: #573344;
-            box-shadow: 0 5px 15px #c76b8b18;
+            background: #ffffffed;
+            border: 1px solid #ffffff;
+            border-radius: 23px;
+            box-shadow: 0 7px 20px #c76b8b18;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .item:active {
+            transform: scale(.95);
         }
 
         .item span {
             display: block;
-            font-size: 35px;
-            margin-bottom: 10px;
+            font-size: 39px;
+            margin-bottom: 12px;
         }
 
-        .item strong { font-size: 15px; }
+        .item strong {
+            display: block;
+            color: #d94e7d;
+            font-size: 15px;
+        }
+
+        .item p {
+            color: #a78395;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
 
         .footer {
             text-align: center;
             margin: 30px 0 15px;
-            color: #c04c75;
+            color: #bd6488;
+            font-size: 13px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+            background: #ffffffed;
+            backdrop-filter: blur(15px);
+            border-top: 1px solid #f4d9e5;
+            box-shadow: 0 -5px 20px #c76b8b15;
+        }
+
+        .bottom-nav a {
+            text-decoration: none;
+            text-align: center;
+            color: #a77b8c;
+            font-size: 11px;
+        }
+
+        .bottom-nav span {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .bottom-nav .active {
+            color: #e84b78;
+            font-weight: bold;
         }
 
         .logout {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
+            display: inline-block;
+            margin-top: 15px;
             color: #d64d78;
+            text-decoration: none;
         }
     </style>
 </head>
+
 <body>
 <div class="container">
 
-    <div class="header">
+    <header class="header">
         <div class="heart">❤️</div>
-        <h1>ကိုကို❤️မီးချေ</h1>
-        <p class="subtitle">Our Little Memory World</p>
-        <h3>အချစ်ရဲ့ အမှတ်တရကမ္ဘာလေး 💕</h3>
-        <p>Every moment is precious.</p>
-    </div>
+        <h1>ကိုကို ❤️ မီးချေ</h1>
+        <p class="subtitle">OUR LITTLE MEMORY WORLD</p>
+        <p>Every moment is precious 💕</p>
+    </header>
+
+    <section class="welcome">
+        <h3>အချစ်ရဲ့ အမှတ်တရကမ္ဘာလေး 🌷</h3>
+        <p>နှစ်ယောက်အတူ ဖန်တီးထားတဲ့ အမှတ်တရလေးများ</p>
+    </section>
 
     <h3 class="section-title">Our Love Menu 💗</h3>
 
     <div class="grid">
+
         <a class="item" href="/memories">
             <span>📸</span>
             <strong>Our Memories</strong>
@@ -130,16 +247,32 @@
             <strong>Notifications</strong>
             <p>အသိပေးချက်များ</p>
         </a>
+
     </div>
 
     <div class="footer">
         Made with Love ❤️<br>
-        ကိုကို❤️မီးချေ
+        ကိုကို ❤️ မီးချေ
+        <br>
+        <a class="logout" href="/logout">Logout</a>
     </div>
 
-    <a class="logout" href="/logout">Logout</a>
-
 </div>
+
+<nav class="bottom-nav">
+    <a class="active" href="/">
+        <span>🏠</span>Home
+    </a>
+    <a href="/memories">
+        <span>📸</span>Memories
+    </a>
+    <a href="/memories/gallery">
+        <span>🖼️</span>Gallery
+    </a>
+    <a href="/special-days">
+        <span>💗</span>Special
+    </a>
+</nav>
+
 </body>
 </html>
-
